@@ -1,0 +1,14 @@
+[package]
+name = "num_integer"
+version = "0.1.2"
+description = "Divisors, factorials and modular arithmetic of integers"
+license = "MIT"
+repository = "https://github.com/supax0/num_integer"
+
+[package.names]
+ar = "أعداد_صحيحة"
+
+[dependencies]
+
+[lib]
+path = "src/num_integer.sn"

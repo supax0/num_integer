@@ -1,0 +1,35 @@
+// Known values, and the answers that do not fit: none instead of a wrapped number.
+import num_integer;
+import std.panicking;
+
+def is(found: option uint, wanted: uint): bool {
+    match found with | option.some(value) -> { return value == wanted; } | option.none -> { return false; };
+}
+def nothing(found: option uint): bool {
+    match found with | option.some(_) -> { return false; } | option.none -> { return true; };
+}
+
+@@test
+def divisors_and_multiples(): unit {
+    assert(gcd(1071, 462) == 21);
+    assert(gcd(0, 5) == 5);
+    assert(is(lcm(4, 6), 12));
+    assert(is(lcm(0, 6), 0));
+    assert(nothing(lcm(18446744073709551615, 2)));
+}
+
+@@test
+def counting(): unit {
+    assert(is(checked_factorial_uint(20), 2432902008176640000));
+    assert(nothing(checked_factorial_uint(21)));
+    assert(is(checked_permutations_uint(10, 3), 720));
+    assert(is(checked_binomial_uint(52, 5), 2598960));
+}
+
+@@test
+def modular_arithmetic(): unit {
+    assert(is(mod_add_uint(18446744073709551615, 18446744073709551615, 18446744073709551557), 116));
+    assert(is(mod_mul_uint(123456789012345, 987654321098765, 1000000007), 100638300));
+    assert(is(mod_pow_uint(2, 1000000006, 1000000007), 1));
+    assert(nothing(mod_pow_uint(2, 5, 0)));
+}
